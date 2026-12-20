@@ -24,6 +24,15 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
 | Automate a workflow | [n8n Cloud and self-hosted](https://n8n.io/integrations/scrapeit/) · [Node source](https://github.com/Scrapeit-io/n8n-nodes-scrapeit) · [Make HTTP and Webhooks by Zapier](https://docs.scrapeit.io/products/integrations) |
 | Estimate usage | [Cost per 1,000 requests](https://www.scrapeit.io/web-scraping-api-pricing#credit-calculator) · [Plans and credits](https://docs.scrapeit.io/guide/billing-and-credits) · [Concurrency limits](https://docs.scrapeit.io/guide/concurrency-and-limits) |
 
+### Check a price or a citation in n8n
+
+[Set up the ScrapeIt node](https://github.com/Scrapeit-io/n8n-nodes-scrapeit/tree/main/examples), then use **Import from URL** in n8n with one of these JSON links. Select your own credential and run the workflow manually.
+
+| Workflow JSON | What one request tells you | Base credits |
+| --- | --- | ---: |
+| [Amazon price check](https://raw.githubusercontent.com/Scrapeit-io/n8n-nodes-scrapeit/main/examples/amazon-price.json) | A USD 14.25 offer leaves USD 0.75 of a USD 15 budget before shipping. Missing prices and currency mismatches get separate flags. | 15 |
+| [Google AI Overview citations](https://raw.githubusercontent.com/Scrapeit-io/n8n-nodes-scrapeit/main/examples/google-citations.json) | Check a page's organic position and whether Google cites its URL. Keep unresolved links separate from confirmed misses. | 30 |
+
 ### Try one search in Postman
 
 [Check Google AI Overview citations in your browser](https://www.scrapeit.io/tools/ai-overview-citations.html?utm_source=github&utm_medium=referral&utm_campaign=api_launch&utm_content=serp_checker). The sample has 20 fictional searches. Only eight show an overview. Two cite the target page. Change the URL or open your own saved JSON files to see which pages were cited. No API key or upload is needed for the checker.
