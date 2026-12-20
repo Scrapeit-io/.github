@@ -30,7 +30,7 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
 
 For live searches, open the [full Postman reference with 174 requests](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/uwajlti/scrapeit-api-complete-reference) or use the shorter walkthrough below.
 
-1. Import the [ScrapeIt collection with 19 requests](https://www.scrapeit.io/scrapeit.postman_collection.json) into Postman. Set `SCRAPEIT_API_KEY` as a local environment value. Use a key with `usage:read` and `scrape:web`.
+1. Import the [ScrapeIt quickstart collection](https://www.scrapeit.io/scrapeit.postman_collection.json) into Postman. Set `SCRAPEIT_API_KEY` as a local environment value. Use a key with `usage:read` and `scrape:web`.
 2. Send **Check usage**, then run **Google Search - Results** once. The example searches for `coffee grinder` in the US in English. Running the whole collection uses credits for other services too.
 3. Check `data.organic_results` for ranking URLs. If Google shows an AI Overview, compare them with `data.ai_overview.references`. A publisher name alone cannot identify the cited page.
 4. Send **Check usage** again. Compare the debit with the [Google Search estimate](https://www.scrapeit.io/web-scraping-api-pricing#calc-google-search) before running more queries.
