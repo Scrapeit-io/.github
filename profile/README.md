@@ -1,10 +1,10 @@
 # ScrapeIt
 
-[Dashboard](https://app.scrapeit.io) · [API documentation](https://docs.scrapeit.io) · [Quickstart](https://docs.scrapeit.io/guide/quickstart) · [API reference](https://docs.scrapeit.io/reference/openapi) · [Website](https://www.scrapeit.io)
+[Dashboard](https://app.scrapeit.io) · [API documentation](https://docs.scrapeit.io) · [Quickstart](https://docs.scrapeit.io/guide/quickstart) · [API reference](https://docs.scrapeit.io/reference/openapi) · [Platform overview](https://www.scrapeit.io/platform?utm_source=github&utm_medium=referral&utm_campaign=api_launch&utm_content=org_profile) · [Website](https://www.scrapeit.io)
 
 ## Web Scraping API
 
-Fetch HTML and text, render JavaScript, or extract structured data from a page. For common tasks, use dedicated endpoints for [Google Search](https://docs.scrapeit.io/products/google-serp-api), [Google Maps](https://docs.scrapeit.io/products/google-maps-api), [Amazon](https://docs.scrapeit.io/products/amazon-scraper) and [more](https://docs.scrapeit.io).
+Fetch HTML and text, render JavaScript, or extract structured data from a page. For common tasks, use dedicated endpoints for [Google Search](https://docs.scrapeit.io/products/google-serp-api), [Google Maps](https://docs.scrapeit.io/products/google-maps-api) and [Amazon](https://docs.scrapeit.io/products/amazon-scraper). [Browse all site APIs](https://www.scrapeit.io/scraper-apis).
 
 [Create an account](https://app.scrapeit.io/auth/register) and confirm your email to get **3,000 free credits per month**. Try a request in the [Playground](https://app.scrapeit.io/app/playground) or [create an API key](https://app.scrapeit.io/app/settings/api-keys) with the `scrape:web` scope. Set `SCRAPEIT_API_KEY` in your environment, then run this example to get the text of a page.
 
@@ -20,8 +20,16 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
 | Fetch a page or render JavaScript | [Web Scraping API](https://docs.scrapeit.io/products/web-scraping-api) · [Authentication](https://docs.scrapeit.io/guide/authentication) |
 | Collect many pages | [Batch requests](https://docs.scrapeit.io/products/batch-scraping) · [Website Crawler](https://docs.scrapeit.io/products/website-crawler) · [Webhooks](https://docs.scrapeit.io/products/webhooks) |
 | Build an app | [SDK guide](https://docs.scrapeit.io/guide/sdks) · [Node.js](https://www.npmjs.com/package/scrapeit-sdk) · [Python](https://pypi.org/project/scrapeit-sdk/) |
-| Connect an AI agent or workflow | [MCP server](https://docs.scrapeit.io/products/mcp-server) · [AI frameworks](https://docs.scrapeit.io/products/ai-frameworks) · [n8n](https://www.npmjs.com/package/n8n-nodes-scrapeit) · [Integrations](https://docs.scrapeit.io/products/integrations) |
-| Estimate usage | [Plans and credits](https://docs.scrapeit.io/guide/billing-and-credits) · [Concurrency limits](https://docs.scrapeit.io/guide/concurrency-and-limits) |
+| Connect an AI agent | [MCP server](https://docs.scrapeit.io/products/mcp-server) · [LangChain](https://docs.scrapeit.io/products/ai-frameworks#langchain) · [LlamaIndex](https://docs.scrapeit.io/products/ai-frameworks#llamaindex) · [CrewAI](https://docs.scrapeit.io/products/ai-frameworks#crewai) |
+| Automate a workflow | [n8n Cloud and self-hosted](https://n8n.io/integrations/scrapeit/) · [Node source](https://github.com/Scrapeit-io/n8n-nodes-scrapeit) · [Make HTTP and Webhooks by Zapier](https://docs.scrapeit.io/products/integrations) |
+| Estimate usage | [Cost per 1,000 requests](https://www.scrapeit.io/web-scraping-api-pricing#credit-calculator) · [Plans and credits](https://docs.scrapeit.io/guide/billing-and-credits) · [Concurrency limits](https://docs.scrapeit.io/guide/concurrency-and-limits) |
+
+### Try one search in Postman
+
+1. Import the [ScrapeIt collection with 19 requests](https://www.scrapeit.io/scrapeit.postman_collection.json) into Postman. Set `SCRAPEIT_API_KEY` as a local environment value. Use a key with `usage:read` and `scrape:web`.
+2. Send **Check usage**, then run **Google Search - Results** once. The example searches for `coffee grinder` in the US in English. Running the whole collection uses credits for other services too.
+3. Check `data.organic_results` for ranking URLs. If Google shows an AI Overview, compare them with `data.ai_overview.references`. A publisher name alone cannot identify the cited page.
+4. Send **Check usage** again. Compare the debit with the [Google Search estimate](https://www.scrapeit.io/web-scraping-api-pricing#calc-google-search) before running more queries.
 
 ## Managed web scraping
 
