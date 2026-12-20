@@ -26,6 +26,10 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
 
 ### Try one search in Postman
 
+[Check Google AI Overview citations in your browser](https://www.scrapeit.io/tools/ai-overview-citations.html?utm_source=github&utm_medium=referral&utm_campaign=api_launch&utm_content=serp_checker). The sample has 20 fictional searches. Only eight show an overview. Two cite the target page. Change the URL or open your own saved JSON files to see which pages were cited. No API key or upload is needed for the checker.
+
+For live searches, open the [full Postman reference with 174 requests](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/uwajlti/scrapeit-api-complete-reference) or use the shorter walkthrough below.
+
 1. Import the [ScrapeIt collection with 19 requests](https://www.scrapeit.io/scrapeit.postman_collection.json) into Postman. Set `SCRAPEIT_API_KEY` as a local environment value. Use a key with `usage:read` and `scrape:web`.
 2. Send **Check usage**, then run **Google Search - Results** once. The example searches for `coffee grinder` in the US in English. Running the whole collection uses credits for other services too.
 3. Check `data.organic_results` for ranking URLs. If Google shows an AI Overview, compare them with `data.ai_overview.references`. A publisher name alone cannot identify the cited page.
