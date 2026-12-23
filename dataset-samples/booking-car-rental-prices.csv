@@ -1,0 +1,11 @@
+model,category,price,currency,city,transmission,pickup_date,duration
+Ford Focus,MEDIUM,411.93,USD,Berlin,AUTOMATIC,2024-02-03,7
+Opel Grandland X,MEDIUM,338.63,USD,Berlin,MANUAL,2025-02-15,7
+Dacia Jogger,CARRIERS,750.37,EUR,Dublin,AUTOMATIC,2026-07-17,7
+Renault Trafic,CARRIERS,1927.6,USD,Edinburgh,AUTOMATIC,2025-08-23,7
+Ford Focus,MEDIUM,367.35,USD,Berlin,AUTOMATIC,2025-08-02,7
+Renault Trafic,CARRIERS,1828.66,USD,Belfast,AUTOMATIC,2024-06-22,7
+Toyota Corolla,MEDIUM,601.51,USD,Dublin,AUTOMATIC,2024-06-15,7
+Opel Insignia,MEDIUM,465.42,USD,Dublin,MANUAL,2025-07-12,7
+Mercedes Vito,CARRIERS,1628.36,USD,Belfast,AUTOMATIC,2024-03-16,7
+Skoda Octavia Estate,MEDIUM,339.33,USD,Prague,MANUAL,2025-07-19,7

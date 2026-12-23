@@ -1,0 +1,11 @@
+price,currency,condition,country,city,scraped_at,property_type,price_per_square_meter
+315000,EUR,mint_condition,Deutschland,Wandsbek_Bezirk,2025-06-08T07:33:43+00:00,APARTMENT_BUY,4917
+249000,EUR,fully_renovated,Deutschland,Kalk_Bezirk,2025-06-08T10:14:08+00:00,APARTMENT_BUY,2677
+475000,EUR,well_kept,Deutschland,Neuried,2025-06-08T06:21:51+00:00,APARTMENT_BUY,5813
+475000,EUR,modernized,Deutschland,Schwabing_West,2025-06-08T06:22:21+00:00,APARTMENT_BUY,8333
+970,EUR,fully_renovated,Deutschland,Kappel,2025-06-10T14:21:39+00:00,APARTMENT_RENT,750
+419000,EUR,first_time_use,Deutschland,Pfersee,2025-06-08T04:35:33+00:00,APARTMENT_BUY,7482
+384000,EUR,well_kept,Deutschland,Charlottenburg_Wilmersdorf,2025-06-08T07:06:46+00:00,APARTMENT_BUY,6982
+419000,EUR,well_kept,Deutschland,Alt_West,2025-06-08T09:23:29+00:00,APARTMENT_BUY,2619
+1195000,EUR,negotiable,Deutschland,Vaterstetten,2025-05-31T17:06:49+00:00,HOUSE_BUY,7810
+499000,EUR,need_of_renovation,Deutschland,Escheburg,2025-05-27T21:24:25+00:00,HOUSE_BUY,3327

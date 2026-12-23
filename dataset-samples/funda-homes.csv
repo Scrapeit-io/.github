@@ -1,0 +1,11 @@
+price,currency,country,city,property_type,province,price_per_square_meter,rooms,bedrooms,bathrooms
+325000,EUR,NL,Zwanenburg,apartment,Noord-Holland,5508,3,2,1
+275000,EUR,NL,Leiden,apartment,Zuid-Holland,4104,2,1,1
+238500,EUR,NL,Den Haag,apartment,Zuid-Holland,3507,3,2,1
+525000,EUR,NL,Voorschoten,apartment,Zuid-Holland,6176,3,2,1
+1380000,EUR,NL,Vught,house,Noord-Brabant,6509,7,5,2
+535000,EUR,NL,Leidschendam,apartment,Zuid-Holland,5404,3,2,1
+575000,EUR,NL,Amsterdam,apartment,Noord-Holland,7667,3,2,1
+1250000,EUR,NL,Amsterdam,apartment,Noord-Holland,9191,4,3,2
+575000,EUR,NL,Amsterdam,apartment,Noord-Holland,9914,3,2,1
+402500,EUR,NL,Eindhoven,apartment,Noord-Brabant,6098,2,1,1

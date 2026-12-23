@@ -82,6 +82,8 @@ We build, run and maintain web scrapers for our clients and deliver ready datase
 
 ### Free open data
 
+[Download 31 CSV samples](https://github.com/Scrapeit-io/.github/tree/main/dataset-samples) with 10 rows each from Zillow, mobile.de, Allegro and other sources. Each sample links to the full dataset and column list.
+
 - [German Supermarket Weekly Offers (Kaufland, REWE), November 2026](https://doi.org/10.5281/zenodo.24658434) - 1,077 promo offers, CC BY 4.0. Also on [Hugging Face](https://huggingface.co/datasets/scrapeit/german-supermarket-weekly-offers) and [Kaggle](https://www.kaggle.com/datasets/andreiivanouscrapeit/german-supermarket-weekly-offers-kaufland-rewe).
 - More free samples: https://www.scrapeit.io/data-sample
 

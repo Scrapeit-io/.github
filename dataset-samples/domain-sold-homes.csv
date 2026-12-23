@@ -1,0 +1,11 @@
+state,sold_date,sale_method,sold_price_aud,price_withheld,property_type,bedrooms,bathrooms,area
+VIC,2026-09-02,Private treaty,750000,FALSE,House,3,1,Yarra Ranges Shire - Greater Area
+NSW,2025-11-01,Auction,2000000,FALSE,House,4,3,Sutherland Shire
+NSW,2026-03-17,Private treaty,1575000,FALSE,House,4,3,Port Macquarie - Greater Region
+QLD,2026-09-29,Private treaty,740000,FALSE,House,3,1,Logan Region
+NSW,2026-04-01,Auction,2100000,FALSE,House,3,2,North Shore - Upper
+VIC,2025-11-27,Prior to auction,2570000,FALSE,House,4,3,Bayside - Greater Area
+VIC,2026-08-31,Private treaty,5500000,FALSE,House,4,2,Stonnington - Greater Area
+QLD,2026-09-23,Private treaty,860000,FALSE,Semi-detached,3,2,Buderim Region
+SA,2025-11-22,Auction,1150000,FALSE,House,3,1,North & North East Suburbs
+QLD,2025-12-10,Private treaty,725000,FALSE,House,5,2,Mackay & District

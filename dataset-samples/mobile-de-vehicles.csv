@@ -1,0 +1,11 @@
+brand,model,price,currency,vehicle_type,fuel_type,mileage_km,first_registration,transmission
+Ford,Tourneo Custom,9199.63,EUR,PKW,Diesel,236912,2017,M
+Ford,Mondeo,9490,EUR,PKW,Diesel,141600,2015,A
+BMW,118,19890.01,EUR,PKW,Diesel,155000,2022,A
+Ford,Fiesta,6980,EUR,PKW,Benzin,89500,2017,M
+Audi,Q3,29989,EUR,PKW,Diesel,36874,2023,A
+Audi,Q2,33540,EUR,PKW,Benzin,8740,2026,A
+Seat,Leon,9000,EUR,PKW,Benzin,200000,2018,A
+Opel,Vivaro,30821,EUR,PKW,Diesel,50,2026,M
+Opel,Mokka,19890.01,EUR,PKW,Benzin,10742,2025,A
+Peugeot,2008,20390,EUR,PKW,Benzin,25,2026,M
