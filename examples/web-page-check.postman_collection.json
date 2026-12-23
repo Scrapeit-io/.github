@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "ScrapeIt | Web Scraping API page check",
+    "description": "Set SCRAPEIT_API_KEY in your private environment. Run once to fetch example.com for 4 standard credits. Check both HTTP statuses and the charged credits.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{SCRAPEIT_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Check example.com text and cost",
+      "request": {
+        "method": "POST",
+        "url": "https://api.scrapeit.io/api/v1/scrape/web",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://example.com\",\n  \"outputFormat\": [\n    \"text\"\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API returned 2xx', () => pm.response.to.be.success);",
+              "pm.test('Target returned 2xx and example text', () => {",
+              "  const d = pm.response.json().data;",
+              "  pm.expect(d.execution_status).to.equal('billable_success');",
+              "  pm.expect(d.target_http_status).to.be.within(200, 299);",
+              "  pm.expect(d.content.text).to.include('Example Domain');",
+              "});",
+              "pm.test('Standard fetch charged 4 credits', () => {",
+              "  pm.expect(pm.response.json().data.cost.charged_credits).to.equal(4);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

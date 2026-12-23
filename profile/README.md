@@ -32,6 +32,8 @@ With Node.js 20 or later and the key above, run `node examples/web-scraping.mjs`
 | Automate a workflow | [n8n Cloud and self-hosted](https://n8n.io/integrations/scrapeit/) · [Node source](https://github.com/Scrapeit-io/n8n-nodes-scrapeit) · [Make HTTP and Webhooks by Zapier](https://docs.scrapeit.io/products/integrations) |
 | Estimate usage | [Cost per 1,000 requests](https://www.scrapeit.io/web-scraping-api-pricing#credit-calculator) · [Plans and credits](https://docs.scrapeit.io/guide/billing-and-credits) · [Concurrency limits](https://docs.scrapeit.io/guide/concurrency-and-limits) |
 
+[Import the page check into Postman](https://raw.githubusercontent.com/Scrapeit-io/.github/main/examples/web-page-check.postman_collection.json) or [download the n8n workflow](https://raw.githubusercontent.com/Scrapeit-io/n8n-nodes-scrapeit/main/examples/web-page-check.json). Each example fetches example.com once for 4 standard credits. In Postman, set `SCRAPEIT_API_KEY` privately and open Test Results. In n8n, select a Header Auth credential with the name `x-api-key` in the HTTP Request node and run manually.
+
 ### Run one API check in Postman
 
 [Download the three-request collection](https://raw.githubusercontent.com/Scrapeit-io/.github/main/examples/scrapeit-search-prices.postman_collection.json). Import it in Postman, set `SCRAPEIT_API_KEY` in a private local environment and send one request. Open the Postman Console to see the result.
