@@ -6,7 +6,7 @@
 
 Fetch HTML and text, render JavaScript, or extract structured data from a page. For common tasks, use dedicated endpoints for [Google Search](https://docs.scrapeit.io/products/google-serp-api), [Google Maps](https://docs.scrapeit.io/products/google-maps-api) and [Amazon](https://docs.scrapeit.io/products/amazon-scraper). [Browse all site APIs](https://www.scrapeit.io/scraper-apis).
 
-[Create an account](https://app.scrapeit.io/auth/register) and confirm your email to get **3,000 free credits per month**. Try a request in the [Playground](https://app.scrapeit.io/app/playground) or [create an API key](https://app.scrapeit.io/app/settings/api-keys) with the `scrape:web` scope. Set `SCRAPEIT_API_KEY` in your environment, then run this example to get the text of a page.
+[Create an account](https://app.scrapeit.io/auth/register) and confirm your email to get **3,000 free credits per month** for your first workspace. Try a request in the [Playground](https://app.scrapeit.io/app/playground/web_scraping_api?example=quickstart) or [create an API key](https://app.scrapeit.io/app/settings/api-keys) with the `scrape:web` scope. Set `SCRAPEIT_API_KEY` in your environment, then run this example to get the text of a page.
 
 ```bash
 curl -sS https://api.scrapeit.io/api/v1/scrape/web \
@@ -14,6 +14,14 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
   -H "Content-Type: application/json" \
   -d '{"url":"https://example.com","outputFormat":["text"]}'
 ```
+
+### Did the page load, and what did it cost?
+
+A successful API call can still return a 404 from the target site. The [Node.js example](https://github.com/Scrapeit-io/.github/blob/main/examples/web-scraping.mjs) checks both responses and prints the credits charged before showing the page text.
+
+With Node.js 20 or later and the key above, run `node examples/web-scraping.mjs` from the repository root. This sends one request to fetch example.com. A standard fetch costs 4 credits. For a `non_billable_failure`, the script prints `No credits charged` and the reason.
+
+[Compare plain and JavaScript-rendered requests](https://www.scrapeit.io/web-scraping-api?utm_source=github&utm_medium=referral&utm_campaign=web_scraping_api&utm_content=node_example)
 
 | What you want to do | Where to start |
 | --- | --- |
