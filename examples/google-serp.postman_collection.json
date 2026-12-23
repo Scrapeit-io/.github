@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "ScrapeIt | Google SERP API - AI Overview sources",
+    "description": "Compare organic rankings and AI Overview sources for one search. Change q, gl and hl in Params. The console lists source URLs when Google returns an overview. An absent overview gives no evidence about citation coverage.\n\nSet `SCRAPEIT_API_KEY` in a private local environment with the `scrape:web` scope. Send once for 30 base credits. Open Test Results and the Postman Console.\n\n[Request fields and examples](https://docs.scrapeit.io/products/google-serp-api?utm_source=postman&utm_medium=referral&utm_campaign=api_collections&utm_content=google-serp)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{SCRAPEIT_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Google SERP | Inspect AI Overview sources",
+      "request": {
+        "method": "GET",
+        "description": "30 base credits. Keep the query fixed and change gl and hl to compare two markets.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/google/search?q=coffee+grinder&gl=us&hl=en&domain=google.com",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "google",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "coffee grinder"
+            },
+            {
+              "key": "gl",
+              "value": "us"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  if (!data || typeof data !== \"object\") return;",
+              "  pm.test(\"Organic results list\", function () { pm.expect(data.organic_results).to.be.an(\"array\"); });",
+              "  if (!Array.isArray(data.organic_results)) return;",
+              "  const ai = data.ai_overview;",
+              "  const refs = ai && Array.isArray(ai.references) ? ai.references : [];",
+              "  console.log(\"Organic results\", data.organic_results.map(r => [r?.position, r?.link]));",
+              "  console.log(\"AI Overview\", ai === null ? \"absent\" : ai ? \"present\" : \"unknown\");",
+              "  console.log(\"References\", refs.map(r => r?.link || r?.redirect_link || null));",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

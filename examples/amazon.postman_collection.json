@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "ScrapeIt | Amazon Product API - ASIN price check",
+    "description": "Check a product price against a USD 15 budget. Replace asin in Params. Check the returned ASIN and variant before comparing prices. Missing prices and non-USD currencies require review. Shipping is excluded.\n\nSet `SCRAPEIT_API_KEY` in a private local environment with the `scrape:web` scope. Send once for 15 base credits. Open Test Results and the Postman Console.\n\n[Request fields and examples](https://docs.scrapeit.io/products/amazon-scraper?utm_source=postman&utm_medium=referral&utm_campaign=api_collections&utm_content=amazon)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{SCRAPEIT_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Amazon | Check one ASIN against USD 15",
+      "request": {
+        "method": "GET",
+        "description": "15 base credits. Replace the ASIN in Params. Shipping is outside this comparison.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/amazon/product?asin=B004YAVF8I&domain=amazon.com",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "amazon",
+            "product"
+          ],
+          "query": [
+            {
+              "key": "asin",
+              "value": "B004YAVF8I"
+            },
+            {
+              "key": "domain",
+              "value": "amazon.com"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  if (!data || typeof data !== \"object\") return;",
+              "  pm.test(\"ASIN returned\", function () { pm.expect(data.asin).to.be.a(\"string\").and.not.empty; });",
+              "  pm.test(\"Requested ASIN matches\", () => pm.expect(data.asin).to.equal(pm.variables.replaceIn(pm.request.url.query.get(\"asin\"))));",
+              "  const check = typeof data.price !== \"number\" ? \"missing price\" :",
+              "    data.currency !== \"USD\" ? \"check currency\" : data.price <= 15 ? \"within limit\" : \"above limit\";",
+              "  console.log(\"Item price before shipping\", data.asin, data.price, data.currency, check);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

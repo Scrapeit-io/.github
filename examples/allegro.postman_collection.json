@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "ScrapeIt | Allegro API - delivered prices by EAN",
+    "description": "Rank up to five offers by delivered price in PLN. Replace phrase with an EAN as text. The shortlist uses distinct offer IDs on one results page. Check the product variant and pack size before comparing totals.\n\nSet `SCRAPEIT_API_KEY` in a private local environment with the `scrape:web` scope. Send once for 40 base credits. Open Test Results and the Postman Console.\n\n[Request fields and examples](https://docs.scrapeit.io/products/allegro-scraper?utm_source=postman&utm_medium=referral&utm_campaign=api_collections&utm_content=allegro)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{SCRAPEIT_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Allegro | Rank offers with delivery in PLN",
+      "request": {
+        "method": "GET",
+        "description": "40 base credits. Replace phrase with an EAN as text. Check the returned product, pack and variant before comparing offers.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/allegro/listing?phrase=makita+ddf484&conditions=new&formats=buy_now&sort=price_with_delivery_low_high&limit=100",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "allegro",
+            "listing"
+          ],
+          "query": [
+            {
+              "key": "phrase",
+              "value": "makita ddf484"
+            },
+            {
+              "key": "conditions",
+              "value": "new"
+            },
+            {
+              "key": "formats",
+              "value": "buy_now"
+            },
+            {
+              "key": "sort",
+              "value": "price_with_delivery_low_high"
+            },
+            {
+              "key": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  if (!data || typeof data !== \"object\") return;",
+              "  pm.test(\"Offers list\", function () { pm.expect(data.items).to.be.an(\"array\"); });",
+              "  if (!Array.isArray(data.items)) return;",
+              "const offers = new Map();",
+              "for (const item of data.items) {",
+              "  if (!item) continue;",
+              "  const p = item.pricing || {};",
+              "  const total = p.price_with_delivery_amount;",
+              "  const id = String(item.offer_id || \"\").trim();",
+              "  if (!id || !p.price || p.price.currency !== \"PLN\" || !Number.isFinite(total) || total < 0) continue;",
+              "  if (!offers.has(id) || total < offers.get(id).total_pln) {",
+              "    offers.set(id, { offer_id: id, total_pln: total, seller: (item.contact || {}).seller_login || null });",
+              "  }",
+              "}",
+              "const shortlist = Array.from(offers.values()).sort((a,b) => a.total_pln - b.total_pln).slice(0,5);",
+              "console.log(\"Lowest delivered totals on this page\", shortlist);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
