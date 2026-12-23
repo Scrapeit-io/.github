@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "ScrapeIt | Google citations, Amazon prices and Allegro offers",
+    "description": "Run one GET at a time. Set SCRAPEIT_API_KEY in a private local environment. Inspect the Test Results tab and Postman Console. The three example requests together use 85 base credits.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{SCRAPEIT_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Google SERP | Inspect AI Overview sources",
+      "request": {
+        "method": "GET",
+        "description": "30 base credits. Keep the query fixed and change gl and hl to compare two markets.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/google/search?q=coffee+grinder&gl=us&hl=en&domain=google.com",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "google",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "coffee grinder"
+            },
+            {
+              "key": "gl",
+              "value": "us"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  pm.test(\"Organic results list\", function () { pm.expect(data.organic_results).to.be.an(\"array\"); });",
+              "  const ai = data.ai_overview;",
+              "  const refs = ai && Array.isArray(ai.references) ? ai.references : [];",
+              "  console.log(\"Organic results\", data.organic_results.length);",
+              "  console.log(\"AI Overview\", ai === null ? \"absent\" : ai ? \"present\" : \"unknown\");",
+              "  console.log(\"References\", refs.map(r => r.link || r.redirect_link || null));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Amazon | Check one ASIN against USD 15",
+      "request": {
+        "method": "GET",
+        "description": "15 base credits. Replace the ASIN in Params. Shipping is outside this comparison.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/amazon/product?asin=B004YAVF8I&domain=amazon.com",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "amazon",
+            "product"
+          ],
+          "query": [
+            {
+              "key": "asin",
+              "value": "B004YAVF8I"
+            },
+            {
+              "key": "domain",
+              "value": "amazon.com"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  pm.test(\"ASIN returned\", function () { pm.expect(data.asin).to.be.a(\"string\").and.not.empty; });",
+              "  const check = typeof data.price !== \"number\" ? \"missing price\" :",
+              "    data.currency !== \"USD\" ? \"check currency\" : data.price <= 15 ? \"within limit\" : \"above limit\";",
+              "  console.log(\"Item price before shipping\", data.asin, data.price, data.currency, check);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allegro | Rank offers with delivery in PLN",
+      "request": {
+        "method": "GET",
+        "description": "40 base credits. Replace phrase with an EAN as text. Check the returned product, pack and variant before comparing offers.",
+        "url": {
+          "raw": "https://api.scrapeit.io/api/v1/scrape/allegro/listing?phrase=makita+ddf484&conditions=new&formats=buy_now&sort=price_with_delivery_low_high&limit=100",
+          "protocol": "https",
+          "host": [
+            "api",
+            "scrapeit",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "scrape",
+            "allegro",
+            "listing"
+          ],
+          "query": [
+            {
+              "key": "phrase",
+              "value": "makita ddf484"
+            },
+            {
+              "key": "conditions",
+              "value": "new"
+            },
+            {
+              "key": "formats",
+              "value": "buy_now"
+            },
+            {
+              "key": "sort",
+              "value": "price_with_delivery_low_high"
+            },
+            {
+              "key": "limit",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json().data;",
+              "  pm.test(\"Response has data\", function () { pm.expect(data).to.be.an(\"object\"); });",
+              "  pm.test(\"Offers list\", function () { pm.expect(data.items).to.be.an(\"array\"); });",
+              "const offers = new Map();",
+              "for (const item of data.items) {",
+              "  const p = item.pricing || {};",
+              "  const total = p.price_with_delivery_amount;",
+              "  const id = String(item.offer_id || \"\").trim();",
+              "  if (!id || !p.price || p.price.currency !== \"PLN\" || !Number.isFinite(total) || total < 0) continue;",
+              "  if (!offers.has(id) || total < offers.get(id).total_pln) {",
+              "    offers.set(id, { offer_id: id, total_pln: total, seller: (item.contact || {}).seller_login || null });",
+              "  }",
+              "}",
+              "const shortlist = Array.from(offers.values()).sort((a,b) => a.total_pln - b.total_pln).slice(0,5);",
+              "console.log(\"Lowest delivered totals on this page\", shortlist);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

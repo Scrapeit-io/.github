@@ -24,6 +24,18 @@ curl -sS https://api.scrapeit.io/api/v1/scrape/web \
 | Automate a workflow | [n8n Cloud and self-hosted](https://n8n.io/integrations/scrapeit/) · [Node source](https://github.com/Scrapeit-io/n8n-nodes-scrapeit) · [Make HTTP and Webhooks by Zapier](https://docs.scrapeit.io/products/integrations) |
 | Estimate usage | [Cost per 1,000 requests](https://www.scrapeit.io/web-scraping-api-pricing#credit-calculator) · [Plans and credits](https://docs.scrapeit.io/guide/billing-and-credits) · [Concurrency limits](https://docs.scrapeit.io/guide/concurrency-and-limits) |
 
+### Run one API check in Postman
+
+[Download the three-request collection](https://raw.githubusercontent.com/Scrapeit-io/.github/main/examples/scrapeit-search-prices.postman_collection.json). Import it in Postman, set `SCRAPEIT_API_KEY` in a private local environment and send one request. Open the Postman Console to see the result.
+
+| Question | Change in Params | Base credits |
+| --- | --- | ---: |
+| [Which URLs does a Google AI Overview cite?](https://docs.scrapeit.io/products/google-serp-api?utm_source=github&utm_medium=referral&utm_campaign=api_examples&utm_content=google) | Set `q`, `gl` and `hl`. An absent overview is different from one without references. | 30 |
+| [Is an Amazon offer within USD 15?](https://docs.scrapeit.io/products/amazon-scraper?utm_source=github&utm_medium=referral&utm_campaign=api_examples&utm_content=amazon) | Set `asin`. The check flags a missing price or a currency other than USD. | 15 |
+| [Which Allegro offers cost least with delivery?](https://docs.scrapeit.io/products/allegro-scraper?utm_source=github&utm_medium=referral&utm_campaign=api_examples&utm_content=allegro) | Set `phrase` to an EAN. Check the variant and pack size before using the five lowest known PLN totals on the page. | 40 |
+
+[Run the Allegro comparison in n8n](https://github.com/Scrapeit-io/n8n-nodes-scrapeit/tree/main/examples#allegro-offers-by-ean) or [estimate monthly credit use](https://www.scrapeit.io/web-scraping-api-pricing?utm_source=github&utm_medium=referral&utm_campaign=api_examples&utm_content=calculator#credit-calculator).
+
 ### Check a price or a citation in n8n
 
 [Set up the ScrapeIt node](https://github.com/Scrapeit-io/n8n-nodes-scrapeit/tree/main/examples), then use **Import from URL** in n8n with one of these JSON links. Select your own credential and run the workflow manually.
