@@ -36,7 +36,13 @@ With Node.js 20 or later and the key above, run `node examples/web-scraping.mjs`
 
 ### Run one API check in Postman
 
-[Download the three-request collection](https://raw.githubusercontent.com/Scrapeit-io/.github/main/examples/scrapeit-search-prices.postman_collection.json). Import it in Postman, set `SCRAPEIT_API_KEY` in a private local environment and send one request. Open the Postman Console to see the result.
+Choose a collection and set `SCRAPEIT_API_KEY` in a private environment. Send one request, then open the Postman Console.
+
+- [Google - Compare rankings and AI Overview sources](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/yd0ukxw/scrapeit-google-serp-api-ai-overview-sources)
+- [Amazon - Check an ASIN against a USD 15 budget](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/un43i3m/scrapeit-amazon-product-api-asin-price-check)
+- [Allegro - Compare delivered prices by EAN](https://www.postman.com/scrapeit-io/scrapeit-web-scraping-api/collection/gogh83f/scrapeit-allegro-api-delivered-prices-by-ean)
+
+[Download the three-request collection](https://raw.githubusercontent.com/Scrapeit-io/.github/main/examples/scrapeit-search-prices.postman_collection.json) to run all three examples from one collection.
 
 | Question | Change in Params | Base credits |
 | --- | --- | ---: |
