@@ -2,6 +2,10 @@
 
 [Dashboard](https://app.scrapeit.io) · [API documentation](https://docs.scrapeit.io) · [Quickstart](https://docs.scrapeit.io/guide/quickstart) · [API reference](https://docs.scrapeit.io/reference/openapi) · [Platform overview](https://www.scrapeit.io/platform?utm_source=github&utm_medium=referral&utm_campaign=api_launch&utm_content=org_profile) · [Website](https://www.scrapeit.io)
 
+## ScrapeIt Research
+
+[Check the numbers offline](https://github.com/Scrapeit-io/.github/tree/main/research/render-v1) from 36 rendering calls and four listing datasets. The CSV files and Python summary need no API key.
+
 ## Web Scraping API
 
 [Check the target page status in Python](https://github.com/Scrapeit-io/.github/blob/main/examples/field-checks.md#did-the-target-page-return-usable-text) with a local example before using credits.

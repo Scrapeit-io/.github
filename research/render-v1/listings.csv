@@ -1,0 +1,5 @@
+dataset,from,to,files,key,kept,removed
+mobile-de-vehicles,2026-12-01,2026-12-01,24,ID,715362,1249
+autoscout24-vehicles,2026-11-25,2026-12-26,256,advId,466428,8801763
+imobiliare-ro-sale,2025-12-14,2025-12-14,1,url,117945,44797
+immoscout24-germany-listings,2025-06-04,2025-06-25,54,property_id,303337,202506

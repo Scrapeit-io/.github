@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>ScrapeIt Research | Test listing</title>
+  <style>body{max-width:36rem;margin:10vh auto;padding:1rem;font:18px/1.5 system-ui;color:#17244c}small{color:#485984}strong{font-size:2rem}</style>
+</head>
+<body>
+  <main>
+    <small>ScrapeIt Research / API test fixture</small>
+    <h1>Sample desk lamp</h1>
+    <p>This synthetic product page is part of a controlled test of HTML and browser rendering. No products are sold here.</p>
+    <div id="offer"></div>
+    <p>The test reads a single price from this page and checks the value. The listing, currency and amount stay the same between requests.</p>
+    <a href="https://www.scrapeit.io/">ScrapeIt</a>
+  </main>
+  <script>
+    const price = document.createElement('strong');
+    price.id = 'price';
+    price.textContent = 'EUR 29.90';
+    document.querySelector('#offer').appendChild(price);
+  </script>
+</body>
+</html>
