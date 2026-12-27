@@ -4,6 +4,8 @@
 
 ## Web Scraping API
 
+[Check the target page status in Python](https://github.com/Scrapeit-io/.github/blob/main/examples/field-checks.md#did-the-target-page-return-usable-text) with a local example before using credits.
+
 Fetch HTML and text, render JavaScript, or extract structured data from a page. For common tasks, use dedicated endpoints for [Google Search](https://docs.scrapeit.io/products/google-serp-api), [Google Maps](https://docs.scrapeit.io/products/google-maps-api) and [Amazon](https://docs.scrapeit.io/products/amazon-scraper). [Browse all site APIs](https://www.scrapeit.io/scraper-apis).
 
 [Create an account](https://app.scrapeit.io/auth/register) and confirm your email to get **3,000 free credits per month** for your first workspace. Try a request in the [Playground](https://app.scrapeit.io/app/playground/web_scraping_api?example=quickstart) or [create an API key](https://app.scrapeit.io/app/settings/api-keys) with the `scrape:web` scope. Set `SCRAPEIT_API_KEY` in your environment, then run this example to get the text of a page.
@@ -73,6 +75,8 @@ For live searches, open the [full Postman reference with 174 requests](https://w
 4. Send **Check usage** again. Compare the debit with the [Google Search estimate](https://www.scrapeit.io/web-scraping-api-pricing#calc-google-search) before running more queries.
 
 ## Managed web scraping
+
+[Run a sample rental analysis](https://github.com/Scrapeit-io/.github/blob/main/examples/field-checks.md#how-many-two-bedroom-rentals-in-the-sample-match-the-brief) to see which fields you need for a property feed.
 
 We build, run and maintain web scrapers for our clients and deliver ready datasets. You tell us which websites, which fields and how often - we handle the rest and repair the scrapers when a website changes.
 
